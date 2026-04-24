@@ -1,61 +1,55 @@
-//
-//  ContentView.swift
-//  DartCounter
-//
-//  Created by William Gyrulf on 2026-04-24.
-//
-
 import SwiftUI
-import SwiftData
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
+    @StateObject private var game = GameState()
+    @State private var isGameStarted = false
 
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
+        ZStack {
+            if !isGameStarted {
+                SetupView { names, type in
+                    game.startGame(names: names, type: type)
+                    withAnimation(.easeInOut(duration: 0.3)) {
+                        isGameStarted = true
                     }
                 }
-                .onDelete(perform: deleteItems)
-            }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
+                .transition(.asymmetric(
+                    insertion: .opacity,
+                    removal: .move(edge: .leading).combined(with: .opacity)
+                ))
+            } else if let winner = game.winner {
+                WinnerView(
+                    winner: winner,
+                    gameType: game.gameType,
+                    onPlayAgain: { game.restartGame() },
+                    onNewGame: {
+                        withAnimation(.easeInOut(duration: 0.3)) {
+                            isGameStarted = false
+                        }
+                    }
+                )
+                .transition(.asymmetric(
+                    insertion: .move(edge: .trailing).combined(with: .opacity),
+                    removal: .opacity
+                ))
+            } else {
+                GameView(game: game) {
+                    withAnimation(.easeInOut(duration: 0.3)) {
+                        isGameStarted = false
                     }
                 }
-            }
-        } detail: {
-            Text("Select an item")
-        }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
+                .transition(.asymmetric(
+                    insertion: .move(edge: .trailing).combined(with: .opacity),
+                    removal: .opacity
+                ))
             }
         }
+        .animation(.easeInOut(duration: 0.3), value: isGameStarted)
+        .animation(.easeInOut(duration: 0.3), value: game.winnerIndex)
+        .preferredColorScheme(.dark)
     }
 }
 
 #Preview {
     ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
 }

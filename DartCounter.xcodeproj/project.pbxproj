@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DA1B34022F9B97CF0029AAA3 /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1B34012F9B97CF0029AAA3 /* GameState.swift */; };
+		DA1B34042F9B97CF0029AAA3 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1B34032F9B97CF0029AAA3 /* SetupView.swift */; };
+		DA1B34062F9B97CF0029AAA3 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1B34052F9B97CF0029AAA3 /* GameView.swift */; };
+		DA1B34082F9B97CF0029AAA3 /* DartKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1B34072F9B97CF0029AAA3 /* DartKeyboard.swift */; };
+		DA1B340A2F9B97CF0029AAA3 /* WinnerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1B34092F9B97CF0029AAA3 /* WinnerView.swift */; };
 		B21B34932F9B97CF0029AAA3 /* DartCounterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B21B34922F9B97CF0029AAA3 /* DartCounterApp.swift */; };
 		B21B34952F9B97CF0029AAA3 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B21B34942F9B97CF0029AAA3 /* ContentView.swift */; };
 		B21B34972F9B97CF0029AAA3 /* Item.swift in Sources */ = {isa = PBXBuildFile; fileRef = B21B34962F9B97CF0029AAA3 /* Item.swift */; };
@@ -39,6 +44,11 @@
 		B21B34922F9B97CF0029AAA3 /* DartCounterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DartCounterApp.swift; sourceTree = "<group>"; };
 		B21B34942F9B97CF0029AAA3 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		B21B34962F9B97CF0029AAA3 /* Item.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Item.swift; sourceTree = "<group>"; };
+		DA1B34012F9B97CF0029AAA3 /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
+		DA1B34032F9B97CF0029AAA3 /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		DA1B34052F9B97CF0029AAA3 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		DA1B34072F9B97CF0029AAA3 /* DartKeyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DartKeyboard.swift; sourceTree = "<group>"; };
+		DA1B34092F9B97CF0029AAA3 /* WinnerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WinnerView.swift; sourceTree = "<group>"; };
 		B21B34982F9B97D00029AAA3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B21B349B2F9B97D00029AAA3 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		B21B34A12F9B97D00029AAA3 /* DartCounterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DartCounterTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -99,6 +109,11 @@
 				B21B34922F9B97CF0029AAA3 /* DartCounterApp.swift */,
 				B21B34942F9B97CF0029AAA3 /* ContentView.swift */,
 				B21B34962F9B97CF0029AAA3 /* Item.swift */,
+				DA1B34012F9B97CF0029AAA3 /* GameState.swift */,
+				DA1B34032F9B97CF0029AAA3 /* SetupView.swift */,
+				DA1B34052F9B97CF0029AAA3 /* GameView.swift */,
+				DA1B34072F9B97CF0029AAA3 /* DartKeyboard.swift */,
+				DA1B34092F9B97CF0029AAA3 /* WinnerView.swift */,
 				B21B34982F9B97D00029AAA3 /* Assets.xcassets */,
 				B21B349A2F9B97D00029AAA3 /* Preview Content */,
 			);
@@ -263,6 +278,11 @@
 				B21B34952F9B97CF0029AAA3 /* ContentView.swift in Sources */,
 				B21B34972F9B97CF0029AAA3 /* Item.swift in Sources */,
 				B21B34932F9B97CF0029AAA3 /* DartCounterApp.swift in Sources */,
+				DA1B34022F9B97CF0029AAA3 /* GameState.swift in Sources */,
+				DA1B34042F9B97CF0029AAA3 /* SetupView.swift in Sources */,
+				DA1B34062F9B97CF0029AAA3 /* GameView.swift in Sources */,
+				DA1B34082F9B97CF0029AAA3 /* DartKeyboard.swift in Sources */,
+				DA1B340A2F9B97CF0029AAA3 /* WinnerView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
